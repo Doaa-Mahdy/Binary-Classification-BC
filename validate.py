@@ -4,13 +4,15 @@ import json
 import matplotlib.pyplot as plt
 from sklearn.metrics import accuracy_score, f1_score, confusion_matrix
 import numpy as np
+import os
+os.makedirs("reports", exist_ok=True)
 
 # Load
 model = joblib.load("models/model.pkl")
 df = pd.read_csv("data/test.csv")
 
-X = df.drop(columns=["diagnosis"])
-y = df["diagnosis"]
+X = df.drop(columns=["target"])
+y = df["target"]
 
 y_pred = model.predict(X)
 

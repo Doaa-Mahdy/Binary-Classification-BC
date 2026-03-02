@@ -3,6 +3,9 @@ import yaml
 import joblib
 from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import RandomForestClassifier
+import os
+
+os.makedirs("models", exist_ok=True)
 
 # Load params
 params = yaml.safe_load(open("params.yaml"))
@@ -10,8 +13,8 @@ model_type = params["model"]
 
 # Load train data
 df = pd.read_csv("data/train.csv")
-X = df.drop(columns=["diagnosis"])
-y = df["diagnosis"]
+X = df.drop(columns=["target"])
+y = df["target"]
 
 if model_type == "logistic":
     model = LogisticRegression(max_iter=500)

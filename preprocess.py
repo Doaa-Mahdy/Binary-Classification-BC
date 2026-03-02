@@ -4,16 +4,12 @@ from sklearn.model_selection import train_test_split
 # Load raw data
 df = pd.read_csv("data/raw.csv")
 
-# Drop unnecessary columns if exist (like id)
-if "id" in df.columns:
-    df = df.drop(columns=["id"])
+# Drop unnecessary column if exists
+if "target_name" in df.columns:
+    df = df.drop(columns=["target_name"])
 
-# Convert diagnosis column if needed
-if df["diagnosis"].dtype == "object":
-    df["diagnosis"] = df["diagnosis"].map({"M": 0, "B": 1})
-
-X = df.drop(columns=["diagnosis"])
-y = df["diagnosis"]
+X = df.drop(columns=["target"])
+y = df["target"]
 
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.2, random_state=42, stratify=y

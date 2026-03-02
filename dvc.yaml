@@ -1,0 +1,31 @@
+stages:
+  preprocess:
+    cmd: python preprocess.py
+    deps:
+      - preprocess.py
+      - data/raw.csv
+    outs:
+      - data/train.csv
+      - data/test.csv
+
+  train:
+    cmd: python train.py
+    deps:
+      - train.py
+      - data/train.csv
+      - params.yaml
+    outs:
+      - models/model.pkl
+
+  validate:
+    cmd: python validate.py
+    deps:
+      - validate.py
+      - models/model.pkl
+      - data/test.csv
+    metrics:
+      - reports/metrics.json
+    plots:
+      - reports/confusion_matrix.csv
+    outs:
+      - reports/confusion_matrix.png
