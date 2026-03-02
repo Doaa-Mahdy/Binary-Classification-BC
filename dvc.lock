@@ -1,0 +1,22 @@
+schema: '2.0'
+stages:
+  preprocess:
+    cmd: python preprocess.py
+    deps:
+    - path: data/raw.csv
+      hash: md5
+      md5: 711595fbf00a438093d74b935ed73bd4
+      size: 126586
+    - path: preprocess.py
+      hash: md5
+      md5: 3f99dfcb0c0f7a6a50ac978d8c4d157c
+      size: 590
+    outs:
+    - path: data/test.csv
+      hash: md5
+      md5: 8aca9110f9608ceb46200c13f13279e6
+      size: 24796
+    - path: data/train.csv
+      hash: md5
+      md5: 3233f115746657988b0ba9eaa5340f87
+      size: 97652
