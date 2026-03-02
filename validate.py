@@ -4,6 +4,8 @@ import json
 import matplotlib.pyplot as plt
 from sklearn.metrics import accuracy_score, f1_score, confusion_matrix
 import numpy as np
+import os
+os.makedirs("reports", exist_ok=True)
 
 # Load
 model = joblib.load("models/model.pkl")

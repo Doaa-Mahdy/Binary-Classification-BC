@@ -20,3 +20,23 @@ stages:
       hash: md5
       md5: 3233f115746657988b0ba9eaa5340f87
       size: 97652
+  train:
+    cmd: python train.py
+    deps:
+    - path: data/train.csv
+      hash: md5
+      md5: 3233f115746657988b0ba9eaa5340f87
+      size: 97652
+    - path: params.yaml
+      hash: md5
+      md5: b9709efe221feeceb2e1bdf8026cdcd3
+      size: 15
+    - path: train.py
+      hash: md5
+      md5: 19614900759fb95a11d7abadc98c1ba3
+      size: 691
+    outs:
+    - path: models/model.pkl
+      hash: md5
+      md5: 7a81d9e2e693df8cf838a4d2ecc99a96
+      size: 2047
