@@ -10,8 +10,8 @@ model_type = params["model"]
 
 # Load train data
 df = pd.read_csv("data/train.csv")
-X = df.drop(columns=["diagnosis"])
-y = df["diagnosis"]
+X = df.drop(columns=["target"])
+y = df["target"]
 
 if model_type == "logistic":
     model = LogisticRegression(max_iter=500)

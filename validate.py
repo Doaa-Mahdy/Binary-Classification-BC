@@ -9,8 +9,8 @@ import numpy as np
 model = joblib.load("models/model.pkl")
 df = pd.read_csv("data/test.csv")
 
-X = df.drop(columns=["diagnosis"])
-y = df["diagnosis"]
+X = df.drop(columns=["target"])
+y = df["target"]
 
 y_pred = model.predict(X)
 
