@@ -40,3 +40,31 @@ stages:
       hash: md5
       md5: 7a81d9e2e693df8cf838a4d2ecc99a96
       size: 2047
+  validate:
+    cmd: python validate.py
+    deps:
+    - path: data/test.csv
+      hash: md5
+      md5: 8aca9110f9608ceb46200c13f13279e6
+      size: 24796
+    - path: models/model.pkl
+      hash: md5
+      md5: 7a81d9e2e693df8cf838a4d2ecc99a96
+      size: 2047
+    - path: validate.py
+      hash: md5
+      md5: af11a4358c336b3fc638f7fcb1ccb12e
+      size: 835
+    outs:
+    - path: reports/confusion_matrix.csv
+      hash: md5
+      md5: 818b94dc22434a4ebc254381b1c6b5a4
+      size: 17
+    - path: reports/confusion_matrix.png
+      hash: md5
+      md5: 2ea8c262eb2f43492a461b14e0755423
+      size: 19713
+    - path: reports/metrics.json
+      hash: md5
+      md5: 3d5a3c1d8ae324c7df5206ed9079c974
+      size: 76
