@@ -3,6 +3,9 @@ import yaml
 import joblib
 from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import RandomForestClassifier
+import os
+
+os.makedirs("models", exist_ok=True)
 
 # Load params
 params = yaml.safe_load(open("params.yaml"))
